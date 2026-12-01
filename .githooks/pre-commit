@@ -18,6 +18,8 @@ DART="dart"
 if [ -f .fvmrc ] && command -v fvm >/dev/null 2>&1; then
     FLUTTER="fvm flutter"
     DART="fvm dart"
+elif [ -f .fvmrc ]; then
+    echo "⚠️  fvm not found: running with the global Flutter SDK, which may differ from .fvmrc and rewrite pubspec.lock." >&2
 fi
 
 echo "Running Dart format check..."

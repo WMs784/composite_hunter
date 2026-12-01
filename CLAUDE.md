@@ -11,46 +11,46 @@ This is a Flutter project called "Composite Hunter" (合成数ハンター) - an
 ### Build and Run
 ```bash
 # Run in development mode
-flutter run
+fvm flutter run
 
 # Build for Android
-flutter build apk
+fvm flutter build apk
 
 # Build for iOS
-flutter build ios
+fvm flutter build ios
 
 # Run on specific device
-flutter run -d <device-id>
+fvm flutter run -d <device-id>
 ```
 
 ### Code Quality
 ```bash
 # Analyze code (lint and type checking)
-flutter analyze
+fvm flutter analyze
 
 # Format code
-dart format .
+fvm dart format .
 
 # Run tests
-flutter test
+fvm flutter test
 
 # Run widget tests
-flutter test test/widget_test.dart
+fvm flutter test test/widget_test.dart
 
 # Run integration tests (if any)
-flutter test integration_test/
+fvm flutter test integration_test/
 ```
 
 ### Dependencies
 ```bash
 # Get dependencies
-flutter pub get
+fvm flutter pub get
 
 # Upgrade dependencies
-flutter pub upgrade
+fvm flutter pub upgrade
 
 # Clean build artifacts
-flutter clean
+fvm flutter clean
 ```
 
 ## Architecture Overview
@@ -135,13 +135,13 @@ When writing tests, focus on:
 
 ## Development Workflow
 
-1. Always run `flutter analyze` before committing
-2. Use `flutter format .` to maintain consistent code style
+1. Always run `fvm flutter analyze` before committing
+2. Use `fvm dart format .` to maintain consistent code style
 3. Test on both Android and iOS when possible
-4. Run `flutter clean` when experiencing build issues
+4. Run `fvm flutter clean` when experiencing build issues
 
 ### Flutter version
-The Flutter version is pinned to the one CI uses (`.fvmrc`). Run Flutter commands through [FVM](https://fvm.app) (`fvm flutter ...`) so that `pubspec.lock` is not rewritten by a different SDK. When upgrading Flutter, update both `.fvmrc` and `flutter-version` in `.github/workflows/flutter.yml`.
+The Flutter version is pinned to the one CI uses (`.fvmrc`). Run Flutter commands through [FVM](https://fvm.app) (`fvm flutter ...`) so that `pubspec.lock` is not rewritten by a different SDK. When upgrading Flutter, update `.fvmrc` and every `flutter-version` in `.github/workflows/flutter.yml` (one per job).
 
 ## Configuration Files
 

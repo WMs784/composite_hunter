@@ -29,7 +29,7 @@ $RUN $DART format --set-exit-if-changed .
 
 # Check if format passed
 if [ $? -ne 0 ]; then
-    echo "❌ Code formatting issues found. Please run 'dart format .' to fix formatting before committing."
+    echo "❌ Code formatting issues found. Please run '$DART format .' to fix formatting before committing."
     exit 1
 fi
 

@@ -140,6 +140,9 @@ When writing tests, focus on:
 3. Test on both Android and iOS when possible
 4. Run `flutter clean` when experiencing build issues
 
+### Flutter version
+The Flutter version is pinned to the one CI uses (`.fvmrc`). Run Flutter commands through [FVM](https://fvm.app) (`fvm flutter ...`) so that `pubspec.lock` is not rewritten by a different SDK. When upgrading Flutter, update both `.fvmrc` and `flutter-version` in `.github/workflows/flutter.yml`.
+
 ## Configuration Files
 
 - `pubspec.yaml`: Dependencies and project configuration

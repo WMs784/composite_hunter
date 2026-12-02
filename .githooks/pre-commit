@@ -11,14 +11,25 @@ if [ "$(uname -m)" = "x86_64" ] && [ "$(sysctl -in hw.optional.arm64 2>/dev/null
     RUN="arch -arm64"
 fi
 
+# Use the Flutter version pinned in .fvmrc when FVM is installed, so that the
+# hook does not rewrite pubspec.lock with a different SDK.
+FLUTTER="flutter"
+DART="dart"
+if [ -f .fvmrc ] && command -v fvm >/dev/null 2>&1; then
+    FLUTTER="fvm flutter"
+    DART="fvm dart"
+elif [ -f .fvmrc ]; then
+    echo "⚠️  fvm not found: running with the global Flutter SDK, which may differ from .fvmrc and rewrite pubspec.lock." >&2
+fi
+
 echo "Running Dart format check..."
 
 # Run dart format check
-$RUN dart format --set-exit-if-changed .
+$RUN $DART format --set-exit-if-changed .
 
 # Check if format passed
 if [ $? -ne 0 ]; then
-    echo "❌ Code formatting issues found. Please run 'dart format .' to fix formatting before committing."
+    echo "❌ Code formatting issues found. Please run '$DART format .' to fix formatting before committing."
     exit 1
 fi
 
@@ -27,7 +38,7 @@ echo "✅ Dart format check passed."
 echo "Running Flutter analyze..."
 
 # Run flutter analyze
-$RUN flutter analyze
+$RUN $FLUTTER analyze
 
 # Check if analyze passed
 if [ $? -ne 0 ]; then
@@ -39,7 +50,7 @@ echo "✅ Flutter analyze passed."
 
 # Optionally run tests as well
 echo "Running Flutter tests..."
-$RUN flutter test
+$RUN $FLUTTER test
 
 if [ $? -ne 0 ]; then
     echo "❌ Flutter tests failed. Please fix the tests before committing."

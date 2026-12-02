@@ -55,3 +55,6 @@ lib/flutter_gen/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# FVM Version Cache
+.fvm/
